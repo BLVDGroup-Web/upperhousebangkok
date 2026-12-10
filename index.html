@@ -328,7 +328,7 @@ footer .h{margin-bottom:.4rem}
 #events .xe-venue{margin-top:clamp(36px,5vw,64px)}
 #events .xe-venue:first-of-type{margin-top:0}
 #events .xe-vh{margin:0 0 18px;padding-top:14px;border-top:1px solid rgba(243,241,236,.25);font-family:var(--heavy);font-weight:400;font-size:clamp(28px,4vw,44px);text-transform:uppercase;color:var(--xe-fg)}#events .xe-vh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}#events .xe-ig{font-family:inherit;font-size:13px;letter-spacing:.08em;text-transform:none;color:var(--xe-ac,currentColor);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;font-weight:400}#events .xe-ig:hover{opacity:.75}
-@media (max-width:600px){#events .xe-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}#events .xe-grid::-webkit-scrollbar{display:none}#events .xe-card{flex:0 0 38%;scroll-snap-align:start;gap:6px}#events .xe-card h3{font-size:16px}#events .xe-label{font-size:9.5px;letter-spacing:.1em}#events .xe-card p{display:none}#events .xe-h{font-size:40px}#events .xe-vh{font-size:22px;margin-bottom:12px}#events .xe-venue{margin-top:28px}}
+#events .xe-lf{font-style:normal}@media (max-width:600px){#events .xe-lf{display:none}#events .xe-label{white-space:nowrap}#events .xe-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}#events .xe-grid::-webkit-scrollbar{display:none}#events .xe-card{flex:0 0 38%;scroll-snap-align:start;gap:6px}#events .xe-card h3{font-size:16px}#events .xe-label{font-size:9.5px;letter-spacing:.1em}#events .xe-card p{display:none}#events .xe-h{font-size:40px}#events .xe-vh{font-size:22px;margin-bottom:12px}#events .xe-venue{margin-top:28px}}
 @media print{#events,.xe-pop,.xe-btn,.xe-cta{display:none!important}}
 </style>
 </head>
@@ -733,7 +733,7 @@ const anchor = document.querySelector(ANCHOR); if (!anchor) return;
 anchor.insertAdjacentHTML("beforebegin", `<section id="events" aria-label="Christmas and New Year's Eve events"><div class="xe-in">
   <p class="xe-kick">Christmas &amp; New Year's Eve</p><h2 class="xe-h">Special events</h2>
   ${VENUES.map(v => `<div class="xe-venue"><h3 class="xe-vh"><span>${esc(v)}</span>${XE_IG[v] ? `<a class="xe-ig" href="https://www.instagram.com/${XE_IG[v]}/" target="_blank" rel="noopener">@${XE_IG[v]}</a>` : ""}</h3><div class="xe-grid">${live.filter(e => e.venue === v).map(e => `<article class="xe-card"><figure><img src="img/${e.img}.webp" alt="${esc(e.title)}, ${esc(e.label)}" loading="lazy">${e.date === day ? `<span class="xe-tag">Tonight</span>` : ""}</figure>
-  <span class="xe-label">${esc(e.label)}</span><h3>${esc(e.title)}</h3><p>${esc(e.sub)}</p></article>`).join("")}</div></div>`).join("")}</div></section>`);
+  <span class="xe-label"><i class="xe-lf">${esc(e.label.split(" · ").slice(0,-1).join(" · "))} · </i>${esc(e.label.split(" · ").pop())}</span><h3>${esc(e.title)}</h3><p>${esc(e.sub)}</p></article>`).join("")}</div></div>`).join("")}</div></section>`);
 const go = () => document.getElementById("events").scrollIntoView({ behavior: "smooth", block: "start" });
 document.querySelectorAll("[data-go-events]").forEach(b => b.addEventListener("click", go));
 let closed = false; try { closed = sessionStorage.getItem("xe-closed") === "1"; } catch (e) {}
