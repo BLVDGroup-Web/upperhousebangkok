@@ -282,6 +282,17 @@ footer .h{margin-bottom:.4rem}
   .fp-chips,.fp-spots,.fp-card,.fp-hint{display:none!important}
   .fp-scroll,.fp-map{display:contents}
 }
+
+/* special selection: its own background */
+#special{--bg:#5b1d33;--fg:#f3f1ec;--rule:rgba(243,241,236,.3);background:#5b1d33!important;color:#f3f1ec!important}
+#special .tile .p,#special .h em,#special .lead,#special .lead b{color:#f3f1ec!important}
+
+/* special selection: own background + big date */
+#special.blk{--bg:#3a0f22;--fg:#f3f1ec;background:linear-gradient(165deg,#24081a 0%,#4d1430 55%,#7a2342 100%)}
+#special .p{color:#f6b3c6}
+#special .sdate{font-family:var(--heavy);font-weight:400;font-size:clamp(4.2rem,15vw,10rem);line-height:.85;letter-spacing:.01em;margin:.4rem 0 .8rem;color:#f6b3c6}
+#special .lead{font-size:.85rem;letter-spacing:.08em}
+#special .h{color:#f3f1ec}#special .h em{color:#f6b3c6}
 </style>
 </head>
 <body>
@@ -314,6 +325,7 @@ footer .h{margin-bottom:.4rem}
 
 <section class="blk" id="special" style="display:none"><div class="in">
   
+  <p class="sdate" id="special-date"></p>
   <p class="lead" id="special-lead"></p>
   <h2 class="h lg r">Special<br><em>Selection</em></h2>
   <div id="special-tiles"></div>
@@ -571,7 +583,7 @@ const specialToday = (() => { const q = new URLSearchParams(location.search).get
   const s = SPECIALS.find(s => s.dates.includes(day)); return s && {...s, day}; })();
 const specialDates = s => s.day.split("-").reverse().join(".");
 const specialGroup = s => s.title.replace(/^Bottle Selection of /i, "");
-if (specialToday) { $("special-lead").innerHTML = `<b>${specialDates(specialToday)}</b> · ${esc(specialToday.title)}`;
+if (specialToday) { $("special-date").textContent = specialDates(specialToday); $("special-lead").textContent = specialToday.title;
   $("special-tiles").innerHTML = tilesOf([[specialGroup(specialToday), specialToday.items]]);
   $("special").style.display = ""; $("special-nav").style.display = ""; }
 $("showcase").innerHTML = `<div class="pair">${tilesOf(showcase.slice(0,2))}</div>` + tilesOf(showcase.slice(2,3)); $("showcase2").innerHTML = tilesOf(showcase.slice(3));
