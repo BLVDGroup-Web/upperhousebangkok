@@ -585,7 +585,7 @@ const specialToday = (() => { const q = new URLSearchParams(location.search).get
 const specialDates = s => s.day.split("-").reverse().join(".");
 const specialGroup = s => s.title.replace(/^Bottle Selection of /i, "");
 const specialNote = s => `Available on ${specialDates(s)} only: our featured ${specialGroup(s).toLowerCase()} bottles at the special prices below. Prices are subject to 10% service charge and 7% VAT.`;
-if (specialToday) { $("special-date").textContent = specialDates(specialToday); if (specialToday.heading) { const [w, ...rest] = specialToday.heading.split(" "); $("special-h2").innerHTML = `${esc(w)}<br><em>${esc(rest.join(" "))}</em>`; $("special-nav").firstElementChild.textContent = specialToday.heading; } $("special-lead").textContent = specialToday.heading ? specialNote(specialToday) : specialToday.title; $("special-lead").classList.toggle("snote", !!specialToday.heading);
+if (specialToday) { $("special-date").textContent = specialDates(specialToday); if (specialToday.heading) { const [w, ...rest] = specialToday.heading.split(" "); $("special-h2").innerHTML = `${esc(w)}<br><em>${esc(rest.join(" "))}</em>`; $("special-nav").firstElementChild.textContent = specialToday.heading; } $("special-lead").textContent = specialToday.heading ? "" : specialToday.title; $("special-lead").classList.toggle("snote", !!specialToday.heading);
   $("special-tiles").innerHTML = tilesOf([[specialGroup(specialToday), specialToday.items]]);
   $("special").style.display = ""; $("special-nav").style.display = ""; }
 $("showcase").innerHTML = `<div class="pair">${tilesOf(showcase.slice(0,2))}</div>` + tilesOf(showcase.slice(2,3)); $("showcase2").innerHTML = tilesOf(showcase.slice(3));
