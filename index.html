@@ -294,6 +294,42 @@ footer .h{margin-bottom:.4rem}
 #special .lead{font-size:.85rem;letter-spacing:.08em}
 #special .h{color:#f3f1ec}#special .h em{color:#f6b3c6}
 #special .lead.snote{display:block;max-width:60ch;font-size:.78rem;line-height:1.55;letter-spacing:.02em;text-transform:none;opacity:.8;margin:0 0 1.4rem}
+
+/* ---- Christmas & NYE special events ---- */
+#events{--xe-bg:#0c0a0b;--xe-fg:#f3f1ec;--xe-ac:#e0607e;background:var(--xe-bg);color:var(--xe-fg);padding:clamp(56px,8vw,110px) max(16px,4vw);font-family:"Oswald","Arial Narrow",sans-serif}
+#events{scroll-margin-top:110px}#events .xe-in{max-width:1180px;margin:0 auto}
+#events .xe-kick{margin:0 0 10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--xe-ac)}
+#events .xe-h{margin:0 0 clamp(28px,4vw,48px);font-family:var(--heavy);font-weight:400;font-size:clamp(44px,8vw,104px);line-height:.9;text-transform:uppercase;color:var(--xe-fg)}
+#events .xe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(24px,3vw,40px)}
+#events .xe-card{margin:0;display:flex;flex-direction:column;gap:14px}
+#events .xe-card figure{opacity:1!important;transform:none!important;margin:0;position:relative;aspect-ratio:3/4;overflow:hidden;background:#000}
+#events .xe-card img{width:100%;height:100%;object-fit:cover;display:block}
+#events .xe-tag{position:absolute;top:12px;left:12px;background:var(--xe-ac);color:var(--xe-bg);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;font-weight:600}
+#events .xe-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--xe-ac)}
+#events .xe-card h3{margin:2px 0 0;font-family:var(--heavy);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1;text-transform:uppercase;color:var(--xe-fg)}
+#events .xe-card p{margin:0;font-size:13px;line-height:1.5;opacity:.75}
+.xe-cta{margin:22px 0 0}
+.xe-cta .xe-btn{display:inline-block;font-family:"Oswald","Arial Narrow",sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:inherit;text-decoration:none;border:1.5px solid currentColor;padding:12px 22px}
+.xe-pop .xe-prev{left:8px}.xe-pop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.xe-pop.on{opacity:1;visibility:visible}
+.xe-pop .xe-box{position:relative;width:min(var(--xe-w,820px),100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:clamp(20px,3vw,32px);background:#0c0a0b;color:#f3f1ec;border:1px solid #e0607e;box-shadow:0 24px 70px rgba(0,0,0,.6);font-family:"Oswald","Arial Narrow",sans-serif;transform:translateY(16px) scale(.98);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.xe-pop.on .xe-box{transform:none}
+.xe-pop .xe-pk{margin:0 0 6px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#e0607e}
+.xe-pop .xe-ph{margin:0 48px 18px 0;font-family:var(--heavy);font-weight:400;font-size:clamp(30px,5vw,48px);line-height:.95;text-transform:uppercase}
+.xe-pop .xe-list{display:grid;grid-template-columns:repeat(var(--xe-n,3),minmax(0,1fr));gap:14px}
+.xe-pop .xe-it{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.xe-pop .xe-it img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
+.xe-pop .xe-it span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e0607e}
+.xe-pop .xe-it b{font-family:var(--heavy);font-weight:400;font-size:20px;line-height:1.05;text-transform:uppercase;margin-top:-4px}
+.xe-pop .xe-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #f3f1ec;background:#0c0a0b;color:#f3f1ec;font-size:22px;line-height:1;cursor:pointer}
+.xe-pop .xe-row{display:flex;justify-content:center;margin-top:20px}
+.xe-pop .xe-more{font-family:"Oswald","Arial Narrow",sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#0c0a0b;background:#e0607e;border:0;padding:14px 24px;cursor:pointer;white-space:nowrap}
+@media (max-width:600px){.xe-pop .xe-list{grid-template-columns:repeat(min(var(--xe-n,3),2),minmax(0,1fr))}.xe-pop .xe-it b{font-size:16px}}
+#events .xe-venue{margin-top:clamp(36px,5vw,64px)}
+#events .xe-venue:first-of-type{margin-top:0}
+#events .xe-vh{margin:0 0 18px;padding-top:14px;border-top:1px solid rgba(243,241,236,.25);font-family:var(--heavy);font-weight:400;font-size:clamp(28px,4vw,44px);text-transform:uppercase;color:var(--xe-fg)}
+@media (max-width:600px){#events .xe-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}#events .xe-grid::-webkit-scrollbar{display:none}#events .xe-card{flex:0 0 38%;scroll-snap-align:start;gap:6px}#events .xe-card h3{font-size:16px}#events .xe-label{font-size:9.5px;letter-spacing:.1em}#events .xe-card p{display:none}#events .xe-h{font-size:40px}#events .xe-vh{font-size:22px;margin-bottom:12px}#events .xe-venue{margin-top:28px}}
+@media print{#events,.xe-pop,.xe-btn,.xe-cta{display:none!important}}
 </style>
 </head>
 <body>
@@ -305,7 +341,7 @@ footer .h{margin-bottom:.4rem}
     <div>
       <p class="lead"><a class="social" href="https://www.instagram.com/upperhousebangkok" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@upperhousebangkok</a></p>
       <h1 class="h xl">Drinks<br><em>Menu</em></h1>
-      <div class="boxes"><a href="#bottle">View the menu</a><a href="#floorplan">View floorplan</a></div>
+      <div class="boxes"><a href="#bottle">View the menu</a><a href="#floorplan">View floorplan</a><a href="#events" class="xe-btn">View More Events at 24</a></div>
     </div>
     <button class="cherry" id="cherry" type="button" aria-label="Open the menu">
       <img src="img/cherry.webp" alt="">
@@ -680,5 +716,43 @@ document.addEventListener("click", e => { if (!card.hidden && !e.target.closest(
 })();
 </script>
 <script>addEventListener("load",()=>{if(/^#floor-?plan$/i.test(location.hash)){const b=document.querySelector("#go-plan, a[href='#floorplan']");if(b)setTimeout(()=>b.click(),350);}});</script>
+<script>
+// ---- Christmas & NYE special events: shown every day until 1 Jan 2027 06:00 (Bangkok), then hidden ----
+(() => {
+const VENUE = "Upper House", ANCHOR = "#floorplan";
+const EVENTS = [{"date": "2026-12-25", "label": "Christmas · Fri 25 Dec", "title": "Papazyk", "sub": "This Christmas Special · Supported by Kaku / 8Botsboyz / Sndy", "img": "ev-upperhouse-1225", "venue": "Upper House"}, {"date": "2026-12-31", "label": "New Year's Eve · Thu 31 Dec", "title": "Dor Milda", "sub": "Special guest · New Year’s Week Special", "img": "ev-dormilda-nyweek", "venue": "Upper House"}, {"date": "2026-12-31", "label": "New Year's Eve · Thu 31 Dec", "title": "The New Year Ball Drop", "sub": "Find the teddy bear for free shots", "img": "ev-24blvd-1231", "venue": "24 BLVD"}, {"date": "2026-12-25", "label": "Christmas · Fri 25 Dec", "title": "Fred Canal", "sub": "Supported by Randy Seidman", "img": "ev-baccarat-1225", "venue": "Baccarat"}, {"date": "2026-12-29", "label": "New Year's Week · Tue 29 Dec", "title": "Dor Milda", "sub": "Special guest · New Year’s Week Special", "img": "ev-dormilda-nyweek", "venue": "Baccarat"}, {"date": "2026-12-31", "label": "New Year's Eve · Thu 31 Dec", "title": "Onfaya", "sub": "Baccarat Worldwide · New Year’s Eve Special", "img": "ev-baccarat-1231", "venue": "Baccarat"}, {"date": "2026-12-25", "label": "Christmas · Fri 25 Dec", "title": "Am Not Joy", "sub": "Forgive me Santa this Xmas · Supported by Tøkyødøme / Mikepck / Whatyouwanttod", "img": "ev-houseofsavoy-1225", "venue": "House of Savoy"}, {"date": "2026-12-30", "label": "New Year's Week · Wed 30 Dec", "title": "Dor Milda", "sub": "Special guest · New Year’s Week Special", "img": "ev-dormilda-nyweek", "venue": "House of Savoy"}, {"date": "2026-12-31", "label": "New Year's Eve · Thu 31 Dec", "title": "Nartee x Jetskee", "sub": "New Year’s Eve 2027", "img": "ev-houseofsavoy-1231", "venue": "House of Savoy"}];
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const q = new URLSearchParams(location.search).get("special");
+const day = q || new Date(Date.now() + (7 - 6) * 3600e3).toISOString().slice(0, 10);
+const live = day <= "2026-12-31" ? EVENTS : [];  // shown every day until 1 Jan 2027 06:00
+if (!live.length) { document.querySelectorAll(".xe-btn, .xe-cta").forEach(b => b.remove()); return; }
+const VENUES = [...new Set(EVENTS.map(e => e.venue))];
+const dm = d => d.split("-").reverse().slice(0, 2).join(".");
+const anchor = document.querySelector(ANCHOR); if (!anchor) return;
+anchor.insertAdjacentHTML("beforebegin", `<section id="events" aria-label="Christmas and New Year's Eve events"><div class="xe-in">
+  <p class="xe-kick">Christmas &amp; New Year's Eve</p><h2 class="xe-h">Special events</h2>
+  ${VENUES.map(v => `<div class="xe-venue"><h3 class="xe-vh">${esc(v)}</h3><div class="xe-grid">${live.filter(e => e.venue === v).map(e => `<article class="xe-card"><figure><img src="img/${e.img}.webp" alt="${esc(e.title)}, ${esc(e.label)}" loading="lazy">${e.date === day ? `<span class="xe-tag">Tonight</span>` : ""}</figure>
+  <span class="xe-label">${esc(e.label)}</span><h3>${esc(e.title)}</h3><p>${esc(e.sub)}</p></article>`).join("")}</div></div>`).join("")}</div></section>`);
+const go = () => document.getElementById("events").scrollIntoView({ behavior: "smooth", block: "start" });
+document.querySelectorAll("[data-go-events]").forEach(b => b.addEventListener("click", go));
+let closed = false; try { closed = sessionStorage.getItem("xe-closed") === "1"; } catch (e) {}
+if (closed) return;
+const pop = document.createElement("div"); pop.className = "xe-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "Christmas and New Year's Eve special events");
+const popItems = live.filter(e => e.venue === VENUE); const n = Math.min(popItems.length, 3);
+pop.innerHTML = `<div class="xe-box" style="--xe-n:${n};--xe-w:${n === 1 ? 420 : n === 2 ? 640 : 900}px"><button class="xe-x" type="button" aria-label="Close">×</button>
+  <p class="xe-pk">Christmas &amp; New Year's Eve</p><h2 class="xe-ph">Special events</h2>
+  <div class="xe-list">${popItems.map(e => `<button class="xe-it" type="button"><img src="img/${e.img}.webp" alt="${esc(e.title)}, ${esc(e.label)}"><span>${esc(e.label)}${e.date === day ? " · Tonight" : ""}</span><b>${esc(e.title)}</b></button>`).join("")}</div>
+  <div class="xe-row"><button class="xe-more" type="button">View More Events at 24</button></div></div>`;
+document.body.appendChild(pop);
+const key = ev => { if (ev.key === "Escape") close(); };
+const close = () => { pop.classList.remove("on"); try { sessionStorage.setItem("xe-closed", "1"); } catch (e) {} setTimeout(() => pop.remove(), 400); document.removeEventListener("keydown", key); };
+const more = () => { close(); setTimeout(go, 150); };
+pop.querySelector(".xe-x").addEventListener("click", close);
+pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
+pop.querySelectorAll(".xe-it, .xe-more").forEach(b => b.addEventListener("click", more));
+document.addEventListener("keydown", key);
+setTimeout(() => { pop.classList.add("on"); pop.querySelector(".xe-more").focus({ preventScroll: true }); }, 1000);
+})();
+</script>
 </body>
 </html>
