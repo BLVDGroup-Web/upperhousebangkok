@@ -319,8 +319,8 @@ footer .h{margin-bottom:.4rem}
 .xe-pop .xe-list{display:grid;grid-template-columns:repeat(var(--xe-n,3),minmax(0,1fr));gap:14px}
 .xe-pop .xe-it{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
 .xe-pop .xe-it img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
-.xe-pop .xe-it span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e0607e}
-.xe-pop .xe-it b{font-family:var(--heavy);font-weight:400;font-size:20px;line-height:1.05;text-transform:uppercase;margin-top:-4px}
+.xe-pop .xe-it span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e0607e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xe-pop .xe-it b{font-family:var(--heavy);font-weight:400;font-size:20px;line-height:1.05;text-transform:uppercase;margin-top:-4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xe-pop .xe-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #f3f1ec;background:#0c0a0b;color:#f3f1ec;font-size:22px;line-height:1;cursor:pointer}
 .xe-pop .xe-row{display:flex;justify-content:center;margin-top:20px}
 .xe-pop .xe-more{font-family:"Oswald","Arial Narrow",sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#0c0a0b;background:#e0607e;border:0;padding:14px 24px;cursor:pointer;white-space:nowrap}
@@ -742,7 +742,7 @@ const pop = document.createElement("div"); pop.className = "xe-pop"; pop.setAttr
 const popItems = live.filter(e => e.venue === VENUE); const n = Math.min(popItems.length, 5);
 pop.innerHTML = `<div class="xe-box" style="--xe-n:${n};--xe-w:${[0, 420, 640, 860, 1000, 1160][n]}px"><button class="xe-x" type="button" aria-label="Close">×</button>
   <p class="xe-pk">Christmas &amp; New Year's Eve</p><h2 class="xe-ph">Special events</h2>
-  <div class="xe-list">${popItems.map(e => `<button class="xe-it" type="button"><img src="img/${e.img}.webp" alt="${esc(e.title)}, ${esc(e.label)}"><span>${esc(e.label)}${e.date === day ? " · Tonight" : ""}</span><b>${esc(e.title)}</b></button>`).join("")}</div>
+  <div class="xe-list">${popItems.map(e => `<button class="xe-it" type="button"><img src="img/${e.img}.webp" alt="${esc(e.title)}, ${esc(e.label)}"><span>${esc(e.label.split(" · ").pop())}${e.date === day ? " · Tonight" : ""}</span><b>${esc(e.title)}</b></button>`).join("")}</div>
   <div class="xe-row"><button class="xe-more" type="button">View More Events at 24</button></div></div>`;
 document.body.appendChild(pop);
 const key = ev => { if (ev.key === "Escape") close(); };
