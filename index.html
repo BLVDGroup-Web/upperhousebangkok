@@ -622,9 +622,14 @@ const specialToday = (() => { const q = new URLSearchParams(location.search).get
   const s = SPECIALS.find(s => s.dates.includes(day)); return s && {...s, day}; })();
 const specialDates = s => s.day.split("-").reverse().join(".");
 const specialGroup = s => s.title.replace(/^Bottle Selection of /i, "");
+const specialCat = n => /^(Johnnie Walker|Chivas)/.test(n) ? "Whisky" : /^(Tanqueray|Bombay|Monkey 47)/.test(n) ? "Gin" : /^Grey Goose/.test(n) ? "Vodka" : /^(Don Julio|Patr)/.test(n) ? "Tequila" : /^Martell/.test(n) ? "Cognac" : "Other";
+const specialCatName = {Whisky: "Scotch Whisky", Gin: "Gin", Vodka: "Vodka", Tequila: "Tequila", Cognac: "Cognac", Other: ""};
+const specialGroups = (s, map = x => x) => { if (!/^Bottle Selection of/i.test(s.title)) return [[specialGroup(s), s.items.map(map)]];
+  const order = specialGroup(s).split(/,\s*|\s*&\s*/).map(c => c.trim());
+  return order.map(c => [specialCatName[c] || c, s.items.filter(it => specialCat(it[0]) === c).map(map)]).filter(g => g[1].length); };
 const specialNote = s => `Tonight we're featuring bottles from these selected categories. If they're not quite your choice, choose your poison from the other categories on our menu.`;
 if (specialToday) { $("special-date").textContent = specialDates(specialToday); if (specialToday.heading) { const [w, ...rest] = specialToday.heading.split(" "); $("special-h2").innerHTML = `${esc(w)}<br><em>${esc(rest.join(" "))}</em>`; $("special-nav").firstElementChild.textContent = specialToday.heading; } $("special-lead").textContent = specialToday.heading ? specialNote(specialToday) : specialToday.title; $("special-lead").classList.toggle("snote", !!specialToday.heading);
-  $("special-tiles").innerHTML = tilesOf([[specialGroup(specialToday), specialToday.items]]);
+  $("special-tiles").innerHTML = tilesOf(specialGroups(specialToday));
   $("special").style.display = ""; $("special-nav").style.display = ""; }
 $("showcase").innerHTML = `<div class="pair">${tilesOf(showcase.slice(0,2))}</div>` + tilesOf(showcase.slice(2,3)); $("showcase2").innerHTML = tilesOf(showcase.slice(3));
 $("rules").innerHTML = rules.map(([ic,t]) => `<div class="rule r"><img src="img/rule-${ic}.webp" alt=""><p>${t}</p></div>`).join("");
